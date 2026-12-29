@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="析理：用 JavaScript 实战培养数学与编程思维的互动教学项目。六种思维方法，六次动手推演。">
+  <meta name="theme-color" content="#edf2ef">
+  <title>学习路径 · 析理</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <button type="button" class="skip-link" id="skipLink">跳到主要内容</button>
+
+  <div class="app" id="app">
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="侧栏导航">
+      <div class="brand-row">
+        <a class="brand" href="#/path" aria-label="析理，回到学习路径">
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="23" height="23" rx="5" fill="none" stroke="#1b211f" stroke-width="1.8"/>
+            <path d="M5.2 22.8 22.8 5.2" stroke="#1b6c80" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18.6" cy="18.6" r="2.5" fill="#1b6c80"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">析理</span>
+            <span class="brand-sub">数学与编程思维实验室</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn close-menu" id="closeMenuBtn" aria-label="关闭导航">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+
+      <div class="side-scope">思维基石 <span>·</span> 6 课 · JavaScript 实战</div>
+
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-item" data-nav="path" href="#/path">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M10.3 5.7 9.1 9.1 5.7 10.3 6.9 6.9Z"/></svg>
+          学习路径
+        </a>
+        <a class="nav-item" data-nav="lab" href="#/lab">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 2.5h3.6M6.9 2.5v3.1L3.5 11.5c-.7 1.2.2 2.4 1.6 2.4h5.8c1.4 0 2.3-1.2 1.6-2.4L9.1 5.6V2.5"/><path d="M5.1 10.2h5.8"/></svg>
+          推演台
+        </a>
+        <a class="nav-item" data-nav="practice" href="#/practice">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 4 2.6 8l3 4M10.4 4l3 4-3 4M9.1 3.5 6.9 12.5"/></svg>
+          实战演练
+        </a>
+        <a class="nav-item" data-nav="review" href="#/review">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.6"/><path d="M5.6 6h4.8M5.6 8.5h4.8M5.6 11h3.1"/></svg>
+          复盘本
+        </a>
+      </nav>
+
+      <div class="outline">
+        <div class="outline-label">课程目录</div>
+        <div class="outline-list" id="outlineList"></div>
+      </div>
+
+      <div class="side-foot">
+        <button type="button" class="side-link" data-open-help>
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.1 12.5h3.8M6.9 14.6h2.2M8 2.4a4 4 0 0 0-2.5 7.1c.6.5.9 1 .9 1.4h3.2c0-.4.3-.9.9-1.4A4 4 0 0 0 8 2.4Z"/></svg>
+          学习说明
+        </button>
+        <p class="side-note">代码在本机浏览器中运行，学习记录只保存在这台设备上。</p>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
+      </button>
+      <span class="topbar-mobile-title" id="mobileTitle">学习路径</span>
+      <div class="topbar-context" aria-hidden="true">思维基石 <span>/</span> JavaScript 实战</div>
+      <div class="search" id="searchBox" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>
+        </span>
+        <input id="searchInput" type="search" placeholder="搜索课程、概念或练习" autocomplete="off" aria-label="搜索课程、概念或练习" aria-controls="searchResults" aria-expanded="false">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果" hidden></div>
+      </div>
+      <div class="topbar-right">
+        <a class="progress-link" id="topProgress" href="#/review">已完成 <span class="num">0 / 24</span> 步</a>
+        <button type="button" class="icon-btn search-toggle" id="searchToggle" aria-label="打开搜索" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="sheet" id="sheet" aria-label="主要内容">
+      <div class="view" id="view" tabindex="-1">
+        <div class="boot">
+          <h1>学习路径</h1>
+          <p>正在加载课程…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle">怎么用析理</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="关闭学习说明">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead">六课对应六种思维方法。每一课都走同一条路，四步都留下记录，才算掌握一种方法。</p>
+      <ol class="help-list">
+        <li><strong>概念</strong><span>从一个具体问题出发，把变量、关系和范围读清楚。</span></li>
+        <li><strong>推演</strong><span>拖动滑杆、切换条件，先自己观察，再看结论。</span></li>
+        <li><strong>实战</strong><span>用 JavaScript 写出函数，通过全部测试。代码只在本机浏览器里运行。</span></li>
+        <li><strong>检验</strong><span>答对三道选择题，再用自己的话把这一课讲一遍。</span></li>
+      </ol>
+      <div class="shortcut-list">
+        <span><kbd>/</kbd> 搜索</span>
+        <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 运行代码</span>
+        <span><kbd>Esc</kbd> 关闭菜单或搜索结果</span>
+      </div>
+      <p class="dialog-note">学习记录保存在这台设备的浏览器里。换浏览器、使用无痕窗口或清空记录后，进度不会保留。</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" data-close-dialog>知道了</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="resetDialog" aria-labelledby="resetTitleDialog">
+    <div class="dialog-head">
+      <h2 id="resetTitleDialog">清空学习记录？</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="关闭确认窗口">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead">这会删除本机的学习进度、代码草稿、检验记录和复述笔记，无法恢复。</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>保留记录</button>
+      <button type="button" class="btn btn-danger" id="resetConfirm">清空记录</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">析理需要启用 JavaScript 才能运行推演台、代码实战与学习记录。</div>
+  </noscript>
+
+  <script src="assets/curriculum.js" defer></script>
+  <script src="assets/labs.js" defer></script>
+  <script src="assets/runner.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

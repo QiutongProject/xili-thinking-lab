@@ -1,0 +1,9 @@
+# 本地设计与检查产物
+.taste-skill/
+.qa/
+*.log
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db

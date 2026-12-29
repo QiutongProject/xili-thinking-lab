@@ -1,0 +1,11 @@
+{
+  "name": "xili-thinking-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "析理：用 JavaScript 实战培养数学与编程思维的互动教学项目",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/curriculum.test.mjs"
+  }
+}
