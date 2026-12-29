@@ -4,6 +4,9 @@
 
 没有构建步骤，没有第三方依赖。双击 `index.html` 就能用，也可以启动本地服务器访问。
 
+- 在线体验：https://qiutongproject.github.io/xili-thinking-lab/
+- 源码仓库：https://github.com/QiutongProject/xili-thinking-lab
+
 ![学习路径首页](docs/screenshots/home.jpg)
 
 ## 快速开始
@@ -12,7 +15,9 @@
 # 方式一：直接打开
 # 双击 index.html，或把它拖进浏览器
 
-# 方式二：启动本地服务器（默认 http://127.0.0.1:4173）
+# 方式二：克隆后启动本地服务器（默认 http://127.0.0.1:4173）
+git clone https://github.com/QiutongProject/xili-thinking-lab.git
+cd xili-thinking-lab
 npm start
 
 # 运行课程内容与参考实现的自动测试（Node 22+）
